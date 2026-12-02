@@ -1,3 +1,7 @@
+**11.5.2 - 12/02/26**
+
+ - Pin vivarium-inputs below 10.0.0 and vivarium-gbd-access below 9.0.0
+
 **11.5.1 - 11/24/26**
 
  - Run tests on the slurm agent so that the e2e test runs in CI
