@@ -1,3 +1,8 @@
+**11.5.2 - 12/02/26**
+
+ - Stop the pregnancy initializer writing the event time and count columns, which
+   vivarium-engine 6.2.0 rejects
+
 **11.5.1 - 11/24/26**
 
  - Run tests on the slurm agent so that the e2e test runs in CI
