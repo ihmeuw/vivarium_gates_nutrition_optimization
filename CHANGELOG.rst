@@ -1,3 +1,11 @@
+**11.6 - 12/02/26**
+
+ - Build the environment as a ``.venv`` from ``uv.lock`` with ``make build-env``,
+   instead of conda and ``environment.sh``
+ - Install only some extras with ``make build-env extras=<a,b>``, in place of
+   ``make install ENV_REQS=...``
+ - Build in Jenkins from ``uv.lock``
+
 **11.5.3 - 12/02/26**
 
  - Pin vivarium-inputs below 10.0.0 and vivarium-gbd-access below 9.0.0
