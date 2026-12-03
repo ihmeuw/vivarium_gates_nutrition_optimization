@@ -10,67 +10,85 @@ Research repository for the vivarium_gates_nutrition_optimization project.
 Installation
 ------------
 
-You will need ``conda`` to install all of this repository's requirements.
-We recommend installing `Miniforge <https://github.com/conda-forge/miniforge>`_.
+The project environment is a ``.venv`` directory in your checkout, built by
+`uv <https://docs.astral.sh/uv/>`_ from the committed ``uv.lock``.
+Every checkout and worktree gets its own ``.venv``, with exactly the versions in
+the lock. Install uv once::
 
-Once you have conda installed, you should open up your normal shell
-(if you're on linux or OSX) or the ``git bash`` shell if you're on windows.
+  :~$ curl -LsSf https://astral.sh/uv/0.13.6/install.sh | sh
 
-You'll then clone this repository and make the environment.
-The first step is to clone the repo::
+Clone the repository, build the environment, and activate it::
 
   :~$ git clone https://github.com/ihmeuw/vivarium_gates_nutrition_optimization.git
-  ...git will copy the repository from github and place it in your current directory...
   :~$ cd vivarium_gates_nutrition_optimization
+  :~$ make build-env
+  :~$ source .venv/bin/activate
 
-There are two environment options: a **local conda environment** (for personal machines)
-or a **shared environment on the cluster** with a lightweight venv wrapper.
+``make build-env`` builds or updates ``.venv`` from ``uv.lock``
+(``uv sync --locked``). Run it again whenever you switch branches or pull.
+When nothing has changed it takes about a second. Pass ``force=yes`` to
+reinstall every package. Pass ``extras=<extra,...>`` to install only those extras
+from ``pyproject.toml``, for example ``extras=test,lint``. A plain
+``make build-env`` goes back to the full environment. To deactivate the
+environment, run ``deactivate``.
 
-To create or update an environment, use ``source environment.sh``. This will
-automatically create the environment if it doesn't exist, or update it if it
-is stale.
+``make build-env`` installs packages from the IHME artifactory, so it needs the
+VPN or the cluster.
 
-**Local conda environment** (default)::
+This repo does not use conda. ``make build-env`` stops if a named conda
+environment is active, and warns if conda's ``base`` environment is active.
+Run ``conda deactivate`` before you activate ``.venv``. To stop ``base`` from
+starting with every shell, run ``conda config --set auto_activate_base false``.
 
-  :~$ source environment.sh
-  ...creates and activates the conda environment...
+We do not support ``uv run`` for this repository, and it may behave in ways
+you do not expect. For example, a plain ``uv run`` updates ``uv.lock`` when it
+does not match ``pyproject.toml``, where ``make build-env`` stops.
 
-To deactivate a local conda environment, run ``conda deactivate``.
+``make`` targets (``make lint``, ``make test-all``, ...) run in ``.venv``
+whether or not it is active.
 
-By default, ``source environment.sh`` installs packages that are hosted on the IHME
-artifactory, so it only installs if on the VPN. To create a public-only environment
-use ``source environment.sh -p``. With this environment, you will be able to run
-simulations but not generate artifacts.
+To change dependencies, edit ``pyproject.toml``, run ``make lock-versions``,
+and commit ``uv.lock``. ``make upgrade-versions`` moves every locked version
+to the newest that fits ``pyproject.toml``. ``make upgrade-versions package=<name>``
+moves just one. If ``make build-env`` says the lockfile needs to be updated,
+run ``make lock-versions`` and commit ``uv.lock``.
 
-Note that full and public environments have the same name, so you will need to force
-a rebuild by passing ``-f`` to switch between them.
+**Testing an unreleased framework change.** On a branch, point the package at a
+git commit in the ``[tool.uv.sources]`` table of ``pyproject.toml``, then run
+``make lock-versions`` and ``make build-env``::
 
-**Shared environment on the cluster** (recommended for cluster development)::
+  [tool.uv.sources]
+  vivarium-public-health = { git = "https://github.com/ihmeuw/vivarium-suite.git", rev = "<commit>", subdirectory = "libs/public-health" }
 
-  :~$ source environment.sh -s
-  ...creates/activates a venv overlay on the shared environment...
+Such a source must never reach main, and a check fails any pull request into main
+that has a git or path source. Before merging, release the framework change,
+require that release in ``[project] dependencies``, delete the source, and run
+``make lock-versions`` again.
 
-To deactivate a shared cluster environment, run ``deactivate``.
+**Moving an existing checkout to uv.** Older checkouts have a ``.venv``
+directory that holds venv overlays on the shared environment
+(``.venv/vivarium_gates_nutrition_optimization*``). uv cannot use it, and
+``make build-env`` stops and prints the command to remove it::
 
-Additional options are available; pass the ``-h`` flag to see them
-(e.g. ``-f`` to force a rebuild, ``-l`` to install git lfs).
+  :~$ rm -rf .venv
+  :~$ make build-env
+
+If you used the old ``-l`` option of ``environment.sh``, it left Git LFS hooks
+in ``.git/hooks``. This repo tracks no files in Git LFS, so remove them. To
+list them, run ``grep -l git-lfs "$(git rev-parse --git-path hooks)"/*``.
+The old conda environment is no longer used. Remove it with::
+
+  :~$ conda env remove -n vivarium_gates_nutrition_optimization
 
 Supported Python versions: 3.11
 
-Vivarium uses the Hierarchical Data Format (HDF) as the backing storage
-for the data artifacts that supply data to the simulation. You may not have
-the needed libraries on your system to interact with these files, and this is
-not something that can be specified and installed with the rest of the package's
-dependencies via ``pip``. If you encounter HDF5-related errors, you should
-install hdf tooling from within your environment like so::
+uv installs the Python version in ``.python-version``, so you do not need
+Python installed yourself.
 
-  (vivarium_gates_nutrition_optimization) :~$ conda install hdf5
-
-The ``(vivarium_gates_nutrition_optimization)`` that precedes your shell prompt will probably show
-up by default, though it may not.  It's just a visual reminder that you
-are installing and running things in an isolated programming environment
-so it doesn't conflict with other source code and libraries on your
-system.
+The ``(vivarium-gates-nutrition-optimization)`` that precedes your shell prompt
+will probably show up by default, though it may not. It's just a visual reminder
+that you are installing and running things in an isolated programming environment
+so it doesn't conflict with other source code and libraries on your system.
 
 
 Usage
@@ -111,9 +129,9 @@ Running Simulations
 -------------------
 
 You can run your simulation from the command line. 
-With your conda environment active, you can run with, e.g.::
+With ``.venv`` active, you can run with, e.g.::
 
-   (vivarium_gates_nutrition_optimization) :~$ simulate run -vvv /<REPO_INSTALLATION_DIRECTORY>/vivarium_gates_nutrition_optimization/src/vivarium_gates_nutrition_optimization/model_specifications/model_spec.yaml -o /FILE/PATH/TO/SAVE/RESULTS -i src/vivarium_gates_nutrition_optimization/artifacts/<COUNTRY_TO_RUN_IN>.hdf
+   (vivarium-gates-nutrition-optimization) :~$ simulate run -vvv /<REPO_INSTALLATION_DIRECTORY>/vivarium_gates_nutrition_optimization/src/vivarium_gates_nutrition_optimization/model_specifications/model_spec.yaml -o /FILE/PATH/TO/SAVE/RESULTS -i src/vivarium_gates_nutrition_optimization/artifacts/<COUNTRY_TO_RUN_IN>.hdf
 
 The simulation will run in one location at a time, enter the country you wish to 
 run the simulation for in your call. Currently Ethiopia, Nigeria, and Paksitan are supported. 
