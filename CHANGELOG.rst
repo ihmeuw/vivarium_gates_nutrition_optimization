@@ -1,3 +1,7 @@
+**11.5.3 - 12/02/26**
+
+ - Pin vivarium-inputs below 10.0.0 and vivarium-gbd-access below 9.0.0
+
 **11.5.2 - 12/02/26**
 
  - Stop the pregnancy initializer writing the event time and count columns, which
