@@ -83,16 +83,10 @@ class PregnantState(DiseaseState):
         )
 
     def initialize_child_population(self, pop_data: SimulantData) -> None:
-        for transition in self.transition_set:
-            if transition.start_active:
-                transition.set_active(pop_data.index)
-
-        pop_events = self.get_initial_event_times(pop_data)
         pregnancy_outcomes_and_durations = self.sample_pregnancy_outcomes_and_durations(
             pop_data
         )
-        pop_update = pd.concat([pop_events, pregnancy_outcomes_and_durations], axis=1)
-        self.population_view.initialize(pop_update)
+        self.population_view.initialize(pregnancy_outcomes_and_durations)
 
     def sample_pregnancy_outcomes_and_durations(self, pop_data: SimulantData) -> pd.DataFrame:
         # Order the columns so that partial_term isn't in the middle!
