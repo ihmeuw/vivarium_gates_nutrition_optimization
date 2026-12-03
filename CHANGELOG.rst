@@ -1,4 +1,4 @@
-**11.5.2 - 12/02/26**
+**11.5.3 - 12/02/26**
 
  - Pin vivarium-inputs below 10.0.0 and vivarium-gbd-access below 9.0.0
 
