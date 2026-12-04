@@ -55,8 +55,8 @@ Homepage = "https://github.com/ihmeuw/vivarium_gates_nutrition_optimization"
 make_artifacts = "vivarium_gates_nutrition_optimization.tools.cli:make_artifacts"
 
 [tool.uv]
-# Keep in step with UV_VERSION in vivarium-build-utils and in the Makefile.
-required-version = "==0.13.6"
+# The oldest uv this repo is tested with. Keep in step with UV_MIN_VERSION in the Makefile.
+required-version = ">=0.13.6"
 # Consider every version on both indexes. The artifactory holds stale copies of some
 # public packages (vivarium-cluster-tools 1.0.x), and uv's default first-index
 # strategy would take only those.
