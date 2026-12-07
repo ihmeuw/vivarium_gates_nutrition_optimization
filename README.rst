@@ -15,7 +15,7 @@ The project environment is a ``.venv`` directory in your checkout, built by
 Every checkout and worktree gets its own ``.venv``, with exactly the versions in
 the lock. Install uv once::
 
-  :~$ curl -LsSf https://astral.sh/uv/0.13.6/install.sh | sh
+  :~$ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 Clone the repository, build the environment, and activate it::
 

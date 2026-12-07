@@ -1,3 +1,7 @@
+**11.7 - 12/07/26**
+
+ - Accept uv 0.13.6 or newer, instead of exactly 0.13.6
+
 **11.6 - 12/02/26**
 
  - Build the environment as a ``.venv`` from ``uv.lock`` with ``make build-env``,
