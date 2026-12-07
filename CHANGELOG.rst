@@ -1,4 +1,4 @@
-**11.7 - 12/04/26**
+**11.7 - 12/07/26**
 
  - Accept uv 0.13.6 or newer, instead of exactly 0.13.6
 
