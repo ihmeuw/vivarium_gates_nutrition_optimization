@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from vivarium.engine.framework.randomness import get_hash
-from vivarium_inputs import globals as vi_globals
+from vivarium.inputs import globals as vi_globals
 
 
 def get_norm_from_quantiles(

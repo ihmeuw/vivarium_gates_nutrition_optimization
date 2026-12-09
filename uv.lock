@@ -5484,9 +5484,9 @@ requires-dist = [
     { name = "vivarium-engine", specifier = ">=6.0.0,<7.0.0" },
     { name = "vivarium-gates-nutrition-optimization", extras = ["cluster", "data", "public"], marker = "extra == 'dev'" },
     { name = "vivarium-gates-nutrition-optimization", extras = ["interactive", "lint", "test"], marker = "extra == 'public'" },
-    { name = "vivarium-gbd-access", marker = "extra == 'data'", specifier = ">=8.1.0,<9.0.0" },
+    { name = "vivarium-gbd-access", marker = "extra == 'data'", specifier = ">=9.0.0,<10.0.0" },
     { name = "vivarium-gbd-mapping", specifier = ">=6.0.0,<7.0.0" },
-    { name = "vivarium-inputs", marker = "extra == 'data'", specifier = ">=9.3.0,<10.0.0" },
+    { name = "vivarium-inputs", marker = "extra == 'data'", specifier = ">=10.0.1,<11.0.0" },
     { name = "vivarium-interactive", marker = "extra == 'interactive'", specifier = ">=1.0.0,<2.0.0" },
     { name = "vivarium-psimulate", extras = ["cluster"], marker = "extra == 'cluster'", specifier = ">=1.1.6,<2.0.0" },
     { name = "vivarium-public-health", specifier = ">=6.6.4,<7.0.0" },
@@ -5498,7 +5498,7 @@ dev = [{ name = "vivarium-gates-nutrition-optimization", extras = ["dev"] }]
 
 [[package]]
 name = "vivarium-gbd-access"
-version = "8.2.1"
+version = "9.0.0"
 source = { registry = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/simple/" }
 dependencies = [
     { name = "joblib" },
@@ -5506,9 +5506,9 @@ dependencies = [
     { name = "vivarium-config-tree" },
     { name = "vivarium-dependencies", extra = ["loguru", "pandas", "pyarrow", "pyyaml", "tables"] },
 ]
-sdist = { url = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/vivarium-gbd-access/8.2.1/vivarium_gbd_access-8.2.1.tar.gz", hash = "sha256:cce5bbc1743c17a4cd6f5ee21fd33974564023cb09ba27e0abeb30f186c2ce54" }
+sdist = { url = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/vivarium-gbd-access/9.0.0/vivarium_gbd_access-9.0.0.tar.gz", hash = "sha256:c3e1947d43633ba3344f966ea519ddd00fb2095047b4302b8de358cc427224d2" }
 wheels = [
-    { url = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/vivarium-gbd-access/8.2.1/vivarium_gbd_access-8.2.1-py3-none-any.whl", hash = "sha256:9e9558fad337f312bfae90a3354bdf879220622cfb9c5816b36caca825f5afcf" },
+    { url = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/vivarium-gbd-access/9.0.0/vivarium_gbd_access-9.0.0-py3-none-any.whl", hash = "sha256:7a49bca8962e7f30b7da8333526323337eeb2bc52653a88bad74401b38af396d" },
 ]
 
 [[package]]
@@ -5527,7 +5527,7 @@ wheels = [
 
 [[package]]
 name = "vivarium-inputs"
-version = "9.4.1"
+version = "10.0.1"
 source = { registry = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/simple/" }
 dependencies = [
     { name = "joblib" },
@@ -5537,9 +5537,9 @@ dependencies = [
     { name = "vivarium-gbd-access" },
     { name = "vivarium-gbd-mapping" },
 ]
-sdist = { url = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/vivarium-inputs/9.4.1/vivarium_inputs-9.4.1.tar.gz", hash = "sha256:394d898ff0085180889becac48bdccd5d8679a1e1dbe82cbd2adee642c01b83e" }
+sdist = { url = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/vivarium-inputs/10.0.1/vivarium_inputs-10.0.1.tar.gz", hash = "sha256:af496f588c576b2c62a4e44a67fae00b77ac1adff8d5492017dd4a8084139fbb" }
 wheels = [
-    { url = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/vivarium-inputs/9.4.1/vivarium_inputs-9.4.1-py3-none-any.whl", hash = "sha256:dc94983bc2affe0f511c70ba963ec0513d73b11b36ae0f365eb3481f4062eaf7" },
+    { url = "https://artifactory.ihme.washington.edu/artifactory/api/pypi/pypi-shared/vivarium-inputs/10.0.1/vivarium_inputs-10.0.1-py3-none-any.whl", hash = "sha256:92822bd5b135c73cea3977bd8f07cdf75a7954845e87ace474c2eadee01c17ec" },
 ]
 
 [[package]]

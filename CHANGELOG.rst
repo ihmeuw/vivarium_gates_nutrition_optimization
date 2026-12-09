@@ -1,3 +1,9 @@
+**11.8 - 12/09/26**
+
+ - Import vivarium-inputs and vivarium-gbd-access from their new paths,
+   ``vivarium.inputs`` and ``vivarium.gbd_access``, and require vivarium-inputs 10
+   and vivarium-gbd-access 9
+
 **11.7 - 12/07/26**
 
  - Accept uv 0.13.6 or newer, instead of exactly 0.13.6
