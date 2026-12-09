@@ -1,19 +1,19 @@
 from pathlib import Path
 
 import pandas as pd
-from vivarium.gbd_mapping import sequelae
-from vivarium_gbd_access import constants as gbd_constants
-from vivarium_gbd_access import shared_functions
-from vivarium_gbd_access.caching import cache
-from vivarium_gbd_access.gbd.demographics import get_age_group_id
-from vivarium_gbd_access.gbd.measures import (
+from vivarium.gbd_access import constants as gbd_constants
+from vivarium.gbd_access import shared_functions
+from vivarium.gbd_access.caching import cache
+from vivarium.gbd_access.gbd.demographics import get_age_group_id
+from vivarium.gbd_access.gbd.measures import (
     get_birth_exposure,
     get_exposure,
     get_relative_risk,
 )
-from vivarium_gbd_access.utilities import drop_bookkeeping_columns
-from vivarium_inputs import globals as vi_globals
-from vivarium_inputs import utility_data
+from vivarium.gbd_access.utilities import drop_bookkeeping_columns
+from vivarium.gbd_mapping import sequelae
+from vivarium.inputs import globals as vi_globals
+from vivarium.inputs import utility_data
 
 from vivarium_gates_nutrition_optimization.constants import data_keys
 from vivarium_gates_nutrition_optimization.data import utilities
@@ -53,7 +53,7 @@ HEMOGLOBIN_SD_ID_COLUMNS = [
 def get_machinery_estimates(**kwargs) -> pd.DataFrame:
     """Call the shared function and drop the columns that it adds for bookkeeping.
 
-    vivarium_gbd_access 8 no longer drops ``population`` and ``population_group_id``.
+    vivarium-gbd-access no longer drops ``population`` and ``population_group_id``.
     """
     data = shared_functions.get_machinery_estimates(**kwargs)
     return drop_bookkeeping_columns(data, "get_machinery_estimates")

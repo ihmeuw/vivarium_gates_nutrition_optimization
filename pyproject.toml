@@ -35,8 +35,8 @@ cluster = [
     "vivarium-psimulate[cluster]>=1.1.6,<2.0.0",
 ]
 data = [
-    "vivarium-inputs>=9.3.0,<10.0.0",
-    "vivarium-gbd-access>=8.1.0,<9.0.0",
+    "vivarium-inputs>=10.0.1,<11.0.0",
+    "vivarium-gbd-access>=9.0.0,<10.0.0",
 ]
 # Every extra that installs from public PyPI alone. cluster and data need the IHME
 # artifactory.
